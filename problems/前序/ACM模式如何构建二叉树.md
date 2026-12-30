@@ -369,12 +369,14 @@ func constructBinaryTree(array []int) *TreeNode {
 	    root = node
 	}
     }
-    // 串联节点
-    for i := 0; i*2+2 < len(array); i++ {
+    // 最后一个父节点可能只有左孩子
+    for i := 0; i*2+1 < len(array); i++ {
         if nodes[i] != nil {
-	    nodes[i].Left = nodes[i*2+1]
-	    nodes[i].Right = nodes[i*2+2]
-	}
+            nodes[i].Left = nodes[i*2+1]
+            if i*2+2 < len(array) {
+                nodes[i].Right = nodes[i*2+2]
+            }
+        }
     }
     return root
 }
